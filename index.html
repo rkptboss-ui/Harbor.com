@@ -1,0 +1,1851 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Medical — Family Medicine & Primary Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            sand: {
+              50: '#faf8f5',
+              100: '#f5f0e8',
+              200: '#ebe3d5',
+              300: '#ddd0ba',
+              400: '#c9b596',
+              500: '#b89e78',
+            },
+            ink: {
+              50: '#f6f6f5',
+              100: '#e7e7e5',
+              200: '#d1d0cd',
+              300: '#b2b0ab',
+              400: '#8e8b84',
+              500: '#736f67',
+              600: '#5c5952',
+              700: '#4a4842',
+              800: '#3d3b37',
+              900: '#2a2926',
+              950: '#1a1917',
+            },
+            clay: {
+              50: '#faf6f2',
+              100: '#f3ebe2',
+              200: '#e8d6c4',
+              300: '#d9ba9d',
+              400: '#c99a74',
+              500: '#b88258',
+              600: '#a06d47',
+              700: '#86573b',
+              800: '#6f4834',
+              900: '#5c3c2d',
+            },
+            sage: {
+              50: '#f4f7f4',
+              100: '#e3ebe3',
+              200: '#c7d8c7',
+              300: '#9ebf9e',
+              400: '#74a074',
+              500: '#548454',
+              600: '#406840',
+              700: '#355335',
+              800: '#2d422d',
+              900: '#263726',
+            },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out-smooth: cubic-bezier(0.45, 0, 0.15, 1);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #faf8f5;
+      color: #2a2926;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    ::selection {
+      background: #d9ba9d;
+      color: #2a2926;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d1d0cd;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b2b0ab;
+    }
+
+    /* Typography refinements */
+    .font-serif {
+      font-feature-settings: "liga" 1, "calt" 1;
+      letter-spacing: -0.02em;
+    }
+
+    /* Navigation */
+    .nav-link {
+      position: relative;
+      color: #8e8b84;
+      transition: color 0.3s var(--ease-out-expo);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #2a2926;
+      transition: width 0.4s var(--ease-out-expo);
+    }
+    .nav-link:hover {
+      color: #2a2926;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero-title-line {
+      display: block;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: heroLineIn 1s var(--ease-out-expo) forwards;
+    }
+    .hero-title-line:nth-child(2) { animation-delay: 0.15s; }
+    .hero-title-line:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes heroLineIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-image-reveal {
+      clip-path: inset(100% 0 0 0);
+      animation: imageReveal 1.4s var(--ease-out-expo) 0.4s forwards;
+    }
+
+    @keyframes imageReveal {
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: #2a2926;
+      color: #faf8f5;
+      transition: all 0.5s var(--ease-out-expo);
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #3d3b37;
+      transform: translateX(-101%);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+    .btn-primary:hover::before {
+      transform: translateX(0);
+    }
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(42, 41, 38, 0.2);
+    }
+
+    .btn-outline {
+      position: relative;
+      border: 1px solid #d1d0cd;
+      color: #2a2926;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+    .btn-outline:hover {
+      border-color: #2a2926;
+      background: #2a2926;
+      color: #faf8f5;
+      transform: translateY(-2px);
+    }
+
+    /* Section reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Service cards */
+    .service-card {
+      background: #fff;
+      border: 1px solid #f0ebe3;
+      transition: all 0.5s var(--ease-out-expo);
+    }
+    .service-card:hover {
+      border-color: #d1d0cd;
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(42, 41, 38, 0.08);
+    }
+    .service-card .service-icon {
+      transition: all 0.5s var(--ease-out-expo);
+    }
+    .service-card:hover .service-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    /* Testimonial */
+    .testimonial-slide {
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.8s var(--ease-out-expo);
+      pointer-events: none;
+    }
+    .testimonial-slide.active {
+      opacity: 1;
+      position: relative;
+      pointer-events: auto;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid #f0ebe3;
+      transition: border-color 0.3s;
+    }
+    .faq-item:hover {
+      border-color: #d1d0cd;
+    }
+    .faq-question {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .faq-question:hover {
+      color: #b88258;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s var(--ease-out-expo), opacity 0.4s;
+      opacity: 0;
+    }
+    .faq-answer.open {
+      opacity: 1;
+    }
+    .faq-icon {
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+    .faq-icon.open {
+      transform: rotate(45deg);
+    }
+
+    /* Blog cards */
+    .blog-card {
+      transition: all 0.5s var(--ease-out-expo);
+    }
+    .blog-card:hover {
+      transform: translateY(-4px);
+    }
+    .blog-card:hover .blog-image {
+      transform: scale(1.04);
+    }
+    .blog-image {
+      transition: transform 0.8s var(--ease-out-expo);
+    }
+
+    /* Appointment form */
+    .form-input {
+      background: #faf8f5;
+      border: 1px solid #e7e7e5;
+      transition: all 0.3s var(--ease-out-expo);
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #b88258;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(184, 130, 88, 0.08);
+    }
+
+    /* Insurance logos */
+    .insurance-card {
+      filter: grayscale(100%);
+      opacity: 0.5;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+    .insurance-card:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Decorative elements */
+    .deco-line {
+      width: 40px;
+      height: 1px;
+      background: #b88258;
+    }
+
+    .deco-circle {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b88258;
+    }
+
+    /* Subtle grain texture */
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Stagger children */
+    .stagger-children > * {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .stagger-children.visible > *:nth-child(1) { animation: staggerIn 0.6s var(--ease-out-expo) 0.05s forwards; }
+    .stagger-children.visible > *:nth-child(2) { animation: staggerIn 0.6s var(--ease-out-expo) 0.1s forwards; }
+    .stagger-children.visible > *:nth-child(3) { animation: staggerIn 0.6s var(--ease-out-expo) 0.15s forwards; }
+    .stagger-children.visible > *:nth-child(4) { animation: staggerIn 0.6s var(--ease-out-expo) 0.2s forwards; }
+    .stagger-children.visible > *:nth-child(5) { animation: staggerIn 0.6s var(--ease-out-expo) 0.25s forwards; }
+    .stagger-children.visible > *:nth-child(6) { animation: staggerIn 0.6s var(--ease-out-expo) 0.3s forwards; }
+
+    @keyframes staggerIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Smooth image loading */
+    img {
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out-expo);
+    }
+    img.loaded {
+      opacity: 1;
+    }
+
+    /* Dot pattern */
+    .dot-pattern {
+      background-image: radial-gradient(circle, #d1d0cd 0.5px, transparent 0.5px);
+      background-size: 20px 20px;
+    }
+
+    /* Horizontal scroll snap for mobile services */
+    @media (max-width: 768px) {
+      .services-scroll {
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .services-scroll > * {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Calendar day */
+    .cal-day {
+      transition: all 0.2s;
+    }
+    .cal-day:hover:not(.disabled):not(.selected) {
+      background: #f5f0e8;
+    }
+    .cal-day.selected {
+      background: #2a2926;
+      color: #faf8f5;
+    }
+    .cal-day.disabled {
+      color: #d1d0cd;
+      cursor: not-allowed;
+    }
+
+    /* Time slot */
+    .time-slot {
+      transition: all 0.3s;
+      border: 1px solid #e7e7e5;
+    }
+    .time-slot:hover:not(.disabled) {
+      border-color: #b88258;
+      background: rgba(184, 130, 88, 0.04);
+    }
+    .time-slot.selected {
+      background: #2a2926;
+      border-color: #2a2926;
+      color: #faf8f5;
+    }
+    .time-slot.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    /* Progress bar for testimonials */
+    .progress-bar {
+      height: 2px;
+      background: #e7e7e5;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: #b88258;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Number counter animation */
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-sand-50 text-ink-900">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background: transparent;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 bg-ink-900 rounded-lg flex items-center justify-center transition-transform duration-500 group-hover:rotate-12">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#faf8f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-xl text-ink-900 leading-none">Harbor</span>
+            <span class="text-[10px] font-mono text-ink-400 tracking-[0.2em] uppercase leading-none mt-0.5">Medical</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-10">
+          <a href="#about" class="nav-link text-sm font-medium tracking-wide">About</a>
+          <a href="#services" class="nav-link text-sm font-medium tracking-wide">Services</a>
+          <a href="#appointment" class="nav-link text-sm font-medium tracking-wide">Book</a>
+          <a href="#testimonials" class="nav-link text-sm font-medium tracking-wide">Stories</a>
+          <a href="#blog" class="nav-link text-sm font-medium tracking-wide">Journal</a>
+          <a href="#faq" class="nav-link text-sm font-medium tracking-wide">FAQ</a>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-4">
+          <a href="tel:+14155551234" class="text-sm text-ink-500 hover:text-ink-900 transition-colors">
+            <span class="font-mono text-xs text-ink-400">24/7</span> (415) 555-1234
+          </a>
+          <a href="#appointment" class="btn-primary px-6 py-2.5 rounded-full text-sm font-medium">
+            <span>Book Appointment</span>
+          </a>
+        </div>
+
+        <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-ink-100 transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="4" y1="8" x2="20" y2="8"/>
+            <line x1="4" y1="16" x2="16" y2="16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-sand-50 flex flex-col">
+    <div class="flex items-center justify-between px-6 h-20">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-ink-900 rounded-lg flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#faf8f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <span class="font-serif text-xl text-ink-900">Harbor</span>
+      </div>
+      <button id="mobileMenuClose" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-ink-100 transition-colors">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="flex-1 flex flex-col justify-center px-6 gap-1">
+      <a href="#about" class="mobile-nav-link py-4 text-3xl font-serif text-ink-900 border-b border-ink-100">About</a>
+      <a href="#services" class="mobile-nav-link py-4 text-3xl font-serif text-ink-900 border-b border-ink-100">Services</a>
+      <a href="#appointment" class="mobile-nav-link py-4 text-3xl font-serif text-ink-900 border-b border-ink-100">Book</a>
+      <a href="#testimonials" class="mobile-nav-link py-4 text-3xl font-serif text-ink-900 border-b border-ink-100">Stories</a>
+      <a href="#blog" class="mobile-nav-link py-4 text-3xl font-serif text-ink-900 border-b border-ink-100">Journal</a>
+      <a href="#faq" class="mobile-nav-link py-4 text-3xl font-serif text-ink-900 border-b border-ink-100">FAQ</a>
+    </div>
+    <div class="px-6 pb-10">
+      <a href="#appointment" class="btn-primary w-full py-4 rounded-full text-center text-base font-medium block">
+        <span>Book Appointment</span>
+      </a>
+      <p class="text-center text-sm text-ink-400 mt-4 font-mono">(415) 555-1234</p>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center overflow-hidden grain">
+    <!-- Background image with overlay -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&q=80" 
+        alt="Medical office" 
+        class="w-full h-full object-cover opacity-[0.06] loaded"
+        onload="this.classList.add('loaded')"
+      >
+    </div>
+
+    <!-- Decorative elements -->
+    <div class="absolute top-32 left-8 lg:left-16 hidden lg:block">
+      <div class="deco-line mb-4"></div>
+      <span class="font-mono text-[10px] text-ink-400 tracking-[0.3em] uppercase">Est. 2012</span>
+    </div>
+
+    <div class="absolute bottom-32 right-8 lg:right-16 hidden lg:flex flex-col items-end gap-3">
+      <span class="font-mono text-[10px] text-ink-400 tracking-[0.2em] uppercase">San Francisco, CA</span>
+      <div class="deco-line"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-24 pb-16">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-6 xl:col-span-5">
+          <div class="mb-8 flex items-center gap-3">
+            <div class="deco-circle"></div>
+            <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">Board-Certified Family Medicine</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[0.95] text-ink-900 mb-8">
+            <span class="hero-title-line">Healthcare</span>
+            <span class="hero-title-line">that feels</span>
+            <span class="hero-title-line italic text-clay-600">human.</span>
+          </h1>
+
+          <p class="text-ink-500 text-lg leading-relaxed mb-10 max-w-md" style="animation: heroLineIn 1s var(--ease-out-expo) 0.5s forwards; opacity: 0; transform: translateY(30px);">
+            Where modern medicine meets genuine care. Dr. Sarah Mitchell and the Harbor Medical team provide personalized, whole-person healthcare for every stage of life.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4" style="animation: heroLineIn 1s var(--ease-out-expo) 0.65s forwards; opacity: 0; transform: translateY(30px);">
+            <a href="#appointment" class="btn-primary px-8 py-4 rounded-full text-sm font-semibold tracking-wide">
+              <span class="flex items-center gap-2">
+                Schedule a Visit
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </span>
+            </a>
+            <a href="#services" class="btn-outline px-8 py-4 rounded-full text-sm font-semibold tracking-wide">
+              Our Services
+            </a>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="mt-16 pt-8 border-t border-ink-200/50" style="animation: heroLineIn 1s var(--ease-out-expo) 0.8s forwards; opacity: 0; transform: translateY(30px);">
+            <div class="flex flex-wrap items-center gap-8">
+              <div>
+                <p class="font-serif text-3xl text-ink-900">12+</p>
+                <p class="text-xs text-ink-400 mt-0.5">Years of Care</p>
+              </div>
+              <div class="w-px h-10 bg-ink-200/50"></div>
+              <div>
+                <p class="font-serif text-3xl text-ink-900">8,500+</p>
+                <p class="text-xs text-ink-400 mt-0.5">Patients Served</p>
+              </div>
+              <div class="w-px h-10 bg-ink-200/50"></div>
+              <div>
+                <p class="font-serif text-3xl text-ink-900">4.9</p>
+                <p class="text-xs text-ink-400 mt-0.5">Patient Rating</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Image -->
+        <div class="lg:col-span-6 xl:col-span-7 relative">
+          <div class="relative">
+            <!-- Main image -->
+            <div class="hero-image-reveal rounded-2xl overflow-hidden shadow-2xl shadow-ink-900/10">
+              <img 
+                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=900&q=80" 
+                alt="Dr. Sarah Mitchell" 
+                class="w-full h-[500px] lg:h-[640px] object-cover loaded"
+                onload="this.classList.add('loaded')"
+              >
+            </div>
+
+            <!-- Floating card -->
+            <div class="absolute -bottom-6 -left-6 lg:-left-10 bg-white rounded-xl p-5 shadow-xl shadow-ink-900/8 max-w-[240px]" style="animation: heroLineIn 1s var(--ease-out-expo) 1s forwards; opacity: 0; transform: translateY(30px);">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-sage-50 flex items-center justify-center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#548454" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-ink-900">Accepting New</p>
+                  <p class="text-xs text-ink-400">Patients</p>
+                </div>
+              </div>
+              <p class="text-xs text-ink-500 leading-relaxed">Same-week appointments available for urgent concerns.</p>
+            </div>
+
+            <!-- Secondary floating element -->
+            <div class="absolute -top-4 -right-4 lg:-right-8 bg-white rounded-xl px-5 py-4 shadow-xl shadow-ink-900/8" style="animation: heroLineIn 1s var(--ease-out-expo) 1.1s forwards; opacity: 0; transform: translateY(30px);">
+              <div class="flex items-center gap-2">
+                <div class="flex -space-x-2">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80" class="w-7 h-7 rounded-full border-2 border-white object-cover loaded" onload="this.classList.add('loaded')" alt="">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" class="w-7 h-7 rounded-full border-2 border-white object-cover loaded" onload="this.classList.add('loaded')" alt="">
+                  <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=80" class="w-7 h-7 rounded-full border-2 border-white object-cover loaded" onload="this.classList.add('loaded')" alt="">
+                </div>
+                <span class="text-xs text-ink-500 font-medium">Trusted by thousands</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Bio Section -->
+  <section id="about" class="py-28 lg:py-36 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-16 lg:gap-20 items-start">
+        <!-- Left: Image -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative">
+            <div class="rounded-2xl overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=80" 
+                alt="Dr. Sarah Mitchell in clinic" 
+                class="w-full h-[480px] lg:h-[600px] object-cover loaded"
+                onload="this.classList.add('loaded')"
+              >
+            </div>
+            <!-- Credential badge -->
+            <div class="absolute -bottom-5 -right-2 lg:-right-6 bg-ink-900 text-sand-50 rounded-xl px-6 py-4">
+              <p class="font-serif text-2xl">Dr. Sarah Mitchell</p>
+              <p class="text-xs text-ink-400 mt-1 font-mono tracking-wide">MD, FAAFP — Board Certified</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div class="lg:col-span-7 lg:pt-8">
+          <div class="reveal reveal-delay-1 mb-6 flex items-center gap-3">
+            <div class="deco-line"></div>
+            <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">About Dr. Mitchell</span>
+          </div>
+
+          <h2 class="font-serif text-4xl lg:text-5xl text-ink-900 leading-[1.1] mb-8 reveal reveal-delay-2">
+            Medicine practiced with <em class="text-clay-600">intention</em> and <em class="text-clay-600">warmth</em>
+          </h2>
+
+          <div class="space-y-5 text-ink-500 leading-relaxed reveal reveal-delay-3">
+            <p>
+              After graduating from Stanford School of Medicine and completing her residency at UCSF Medical Center, Dr. Mitchell spent years working in busy hospital systems before realizing something was missing — the human connection.
+            </p>
+            <p>
+              In 2012, she founded Harbor Medical with a simple belief: that the best healthcare happens when a doctor truly knows their patients. Not just their symptoms, but their stories, their families, their goals.
+            </p>
+            <p>
+              Today, Harbor Medical serves as a model for what primary care can be — unhurried visits, same-day responses, and a team that treats you like family.
+            </p>
+          </div>
+
+          <!-- Credentials grid -->
+          <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 reveal reveal-delay-4">
+            <div class="text-center">
+              <div class="w-12 h-12 rounded-xl bg-sand-100 flex items-center justify-center mx-auto mb-3">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c0 1.5 2 3 6 3s6-1.5 6-3v-5"/>
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-ink-900">Stanford MD</p>
+              <p class="text-xs text-ink-400 mt-0.5">2008</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 rounded-xl bg-sand-100 flex items-center justify-center mx-auto mb-3">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-ink-900">12+ Years</p>
+              <p class="text-xs text-ink-400 mt-0.5">Experience</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 rounded-xl bg-sand-100 flex items-center justify-center mx-auto mb-3">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-ink-900">FAAFP</p>
+              <p class="text-xs text-ink-400 mt-0.5">Certified</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 rounded-xl bg-sand-100 flex items-center justify-center mx-auto mb-3">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-ink-900">Team of 8</p>
+              <p class="text-xs text-ink-400 mt-0.5">Providers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-28 lg:py-36 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <div class="deco-line"></div>
+          <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">What We Offer</span>
+          <div class="deco-line"></div>
+        </div>
+        <h2 class="font-serif text-4xl lg:text-5xl text-ink-900 leading-[1.1]">
+          Comprehensive care for <em class="text-clay-600">every stage</em> of life
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children" id="servicesGrid">
+        <div class="service-card rounded-2xl p-8">
+          <div class="service-icon w-14 h-14 rounded-xl bg-sand-50 flex items-center justify-center mb-6">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5" stroke-linecap="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-3">Preventive Care</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">Annual physicals, wellness screenings, immunizations, and personalized prevention plans to keep you healthy.</p>
+        </div>
+
+        <div class="service-card rounded-2xl p-8">
+          <div class="service-icon w-14 h-14 rounded-xl bg-sand-50 flex items-center justify-center mb-6">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5" stroke-linecap="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-3">Chronic Disease Management</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">Expert management of diabetes, hypertension, asthma, heart disease, and other long-term conditions.</p>
+        </div>
+
+        <div class="service-card rounded-2xl p-8">
+          <div class="service-icon w-14 h-14 rounded-xl bg-sand-50 flex items-center justify-center mb-6">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5" stroke-linecap="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-3">Telehealth Visits</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">Convenient virtual consultations for follow-ups, medication management, and non-urgent concerns from home.</p>
+        </div>
+
+        <div class="service-card rounded-2xl p-8">
+          <div class="service-icon w-14 h-14 rounded-xl bg-sand-50 flex items-center justify-center mb-6">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5" stroke-linecap="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-3">Minor Procedures</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">In-office procedures including skin biopsies, joint injections, wound care, and laceration repair.</p>
+        </div>
+
+        <div class="service-card rounded-2xl p-8">
+          <div class="service-icon w-14 h-14 rounded-xl bg-sand-50 flex items-center justify-center mb-6">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5" stroke-linecap="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-3">Lab & Diagnostics</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">On-site blood draws, EKGs, spirometry, and rapid strep/flu testing with fast turnaround times.</p>
+        </div>
+
+        <div class="service-card rounded-2xl p-8">
+          <div class="service-icon w-14 h-14 rounded-xl bg-sand-50 flex items-center justify-center mb-6">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <line x1="9" y1="9" x2="9.01" y2="9"/>
+              <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-3">Mental Health</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">Integrated mental health support including anxiety, depression screening, counseling referrals, and medication management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Booking Section -->
+  <section id="appointment" class="py-28 lg:py-36 relative grain">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-16 lg:gap-20">
+        <!-- Left: Info -->
+        <div class="lg:col-span-5 reveal">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="deco-line"></div>
+            <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">Book Your Visit</span>
+          </div>
+          <h2 class="font-serif text-4xl lg:text-5xl text-ink-900 leading-[1.1] mb-6">
+            Ready when <em class="text-clay-600">you</em> are
+          </h2>
+          <p class="text-ink-500 leading-relaxed mb-10">
+            Book online in under 60 seconds. Same-week appointments available for urgent needs. New patients welcome — no referral required.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white border border-ink-200/50 flex items-center justify-center flex-shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-ink-900 text-sm">Same-Week Availability</p>
+                <p class="text-sm text-ink-400 mt-0.5">Urgent slots released daily at 8 AM</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white border border-ink-200/50 flex items-center justify-center flex-shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-ink-900 text-sm">24/7 Nurse Line</p>
+                <p class="text-sm text-ink-400 mt-0.5">Call (415) 555-1234 anytime</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white border border-ink-200/50 flex items-center justify-center flex-shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-ink-900 text-sm">Telehealth Option</p>
+                <p class="text-sm text-ink-400 mt-0.5">Video visits from anywhere in California</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="lg:col-span-7 reveal reveal-delay-2">
+          <div class="bg-white rounded-2xl p-8 lg:p-10 shadow-xl shadow-ink-900/5 border border-ink-100/50">
+            <div class="flex items-center justify-between mb-8">
+              <h3 class="font-serif text-2xl text-ink-900">Schedule Appointment</h3>
+              <span class="font-mono text-[10px] text-ink-400 tracking-wider uppercase bg-sand-50 px-3 py-1 rounded-full">Step 1 of 3</span>
+            </div>
+
+            <form id="appointmentForm" class="space-y-6">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-semibold text-ink-600 uppercase tracking-wider mb-2">First Name</label>
+                  <input type="text" class="form-input w-full px-4 py-3.5 rounded-xl text-sm" placeholder="Jane" required>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-ink-600 uppercase tracking-wider mb-2">Last Name</label>
+                  <input type="text" class="form-input w-full px-4 py-3.5 rounded-xl text-sm" placeholder="Doe" required>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-semibold text-ink-600 uppercase tracking-wider mb-2">Email</label>
+                  <input type="email" class="form-input w-full px-4 py-3.5 rounded-xl text-sm" placeholder="jane@example.com" required>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-ink-600 uppercase tracking-wider mb-2">Phone</label>
+                  <input type="tel" class="form-input w-full px-4 py-3.5 rounded-xl text-sm" placeholder="(415) 555-0000" required>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-ink-600 uppercase tracking-wider mb-2">Visit Type</label>
+                <select class="form-input w-full px-4 py-3.5 rounded-xl text-sm appearance-none cursor-pointer" required>
+                  <option value="">Select a service</option>
+                  <option>Annual Physical / Wellness Visit</option>
+                  <option>Sick Visit / Urgent Care</option>
+                  <option>Follow-Up Appointment</option>
+                  <option>Telehealth Consultation</option>
+                  <option>Chronic Disease Check-In</option>
+                  <option>Mental Health Consultation</option>
+                  <option>Lab Results Review</option>
+                  <option>New Patient Consultation</option>
+                </select>
+              </div>
+
+              <!-- Calendar -->
+              <div>
+                <label class="block text-xs font-semibold text-ink-600 uppercase tracking-wider mb-3">Preferred Date</label>
+                <div class="bg-sand-50 rounded-xl p-4 border border-ink-100/50">
+                  <div class="flex items-center justify-between mb-4">
+                    <button type="button" id="prevMonth" class="w-8 h-8 rounded-lg hover:bg-white flex items-center justify-center transition-colors">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <span id="currentMonth" class="font-semibold text-sm text-ink-900"></span>
+                    <button type="button" id="nextMonth" class="w-8 h-8 rounded-lg hover:bg-white flex items-center justify-center transition-colors">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-7 gap-1 text-center mb-2">
+                    <span class="text-[10px] font-mono text-ink-400 uppercase tracking-wider py-1">Su</span>
+                    <span class="text-[10px] font-mono text-ink-400 uppercase tracking-wider py-1">Mo</span>
+                    <span class="text-[10px] font-mono text-ink-400 uppercase tracking-wider py-1">Tu</span>
+                    <span class="text-[10px] font-mono text-ink-400 uppercase tracking-wider py-1">We</span>
+                    <span class="text-[10px] font-mono text-ink-400 uppercase tracking-wider py-1">Th</span>
+                    <span class="text-[10px] font-mono text-ink-400 uppercase tracking-wider py-1">Fr</span>
+                    <span class="text-[10px] font-mono text-ink-400 uppercase tracking-wider py-1">Sa</span>
+                  </div>
+                  <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+                </div>
+              </div>
+
+              <!-- Time Slots -->
+              <div id="timeSlotsContainer" class="hidden">
+                <label class="block text-xs font-semibold text-ink-600 uppercase tracking-wider mb-3">Available Times</label>
+                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2" id="timeSlots"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-ink-600 uppercase tracking-wider mb-2">Additional Notes</label>
+                <textarea class="form-input w-full px-4 py-3.5 rounded-xl text-sm resize-none" rows="3" placeholder="Any symptoms, concerns, or questions..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary w-full py-4 rounded-xl text-sm font-semibold tracking-wide">
+                <span id="submitBtnText">Confirm Appointment</span>
+              </button>
+
+              <div id="formSuccess" class="hidden bg-sage-50 border border-sage-200 rounded-xl p-5 text-center">
+                <div class="w-12 h-12 rounded-full bg-sage-100 flex items-center justify-center mx-auto mb-3">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#548454" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <p class="font-semibold text-ink-900 mb-1">Appointment Request Received</p>
+                <p class="text-sm text-ink-500">We'll confirm within 2 hours. Check your email for details.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinic Info & Hours -->
+  <section id="clinic" class="py-28 lg:py-36 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-16 lg:gap-20">
+        <!-- Map / Image -->
+        <div class="lg:col-span-7 reveal">
+          <div class="relative rounded-2xl overflow-hidden h-[400px] lg:h-[520px]">
+            <img 
+              src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1000&q=80" 
+              alt="Harbor Medical Clinic exterior" 
+              class="w-full h-full object-cover loaded"
+              onload="this.classList.add('loaded')"
+            >
+            <div class="absolute inset-0 bg-ink-900/20"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <div class="bg-white/95 backdrop-blur-sm rounded-xl p-5">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-lg bg-sand-50 flex items-center justify-center flex-shrink-0">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-ink-900 text-sm">Harbor Medical</p>
+                    <p class="text-sm text-ink-500 mt-0.5">1240 Marina Boulevard, Suite 200<br>San Francisco, CA 94123</p>
+                    <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-clay-600 font-medium mt-2 hover:underline">
+                      Get Directions
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours & Info -->
+        <div class="lg:col-span-5 reveal reveal-delay-2">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="deco-line"></div>
+            <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">Visit Us</span>
+          </div>
+          <h2 class="font-serif text-4xl lg:text-5xl text-ink-900 leading-[1.1] mb-10">
+            We're here when <em class="text-clay-600">you need us</em>
+          </h2>
+
+          <div class="space-y-4 mb-10">
+            <div class="flex items-center justify-between py-3 border-b border-ink-100/50">
+              <span class="text-sm text-ink-600 font-medium">Monday — Friday</span>
+              <span class="text-sm text-ink-900 font-semibold">8:00 AM — 6:00 PM</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-ink-100/50">
+              <span class="text-sm text-ink-600 font-medium">Saturday</span>
+              <span class="text-sm text-ink-900 font-semibold">9:00 AM — 2:00 PM</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-ink-100/50">
+              <span class="text-sm text-ink-600 font-medium">Sunday</span>
+              <span class="text-sm text-ink-400">Closed</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-sm text-ink-600 font-medium">After-Hours Nurse Line</span>
+              <span class="text-sm text-sage-600 font-semibold">24/7 Available</span>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-sand-50 flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-ink-900">(415) 555-1234</p>
+                <p class="text-xs text-ink-400">Main Office</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-sand-50 flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-ink-900">hello@harbormedical.com</p>
+                <p class="text-xs text-ink-400">General Inquiries</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-sand-50 flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-ink-900">Same-Day Response</p>
+                <p class="text-xs text-ink-400">Patient Portal Messages</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 p-5 bg-sand-50 rounded-xl border border-ink-100/50">
+            <p class="text-xs text-ink-500 leading-relaxed">
+              <span class="font-semibold text-ink-700">Parking:</span> Free patient parking in the building garage. Entrance on Chestnut Street. Accessible parking available on P1 level.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-28 lg:py-36 relative grain">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <div class="deco-line"></div>
+          <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">Patient Stories</span>
+          <div class="deco-line"></div>
+        </div>
+        <h2 class="font-serif text-4xl lg:text-5xl text-ink-900 leading-[1.1]">
+          Words from <em class="text-clay-600">our community</em>
+        </h2>
+      </div>
+
+      <div class="max-w-4xl mx-auto reveal reveal-delay-1">
+        <div class="relative min-h-[320px]" id="testimonialContainer">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-slide active" data-index="0">
+            <div class="bg-white rounded-2xl p-10 lg:p-14 shadow-xl shadow-ink-900/5 border border-ink-100/50">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#b88258" opacity="0.2" class="mb-6">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <p class="font-serif text-2xl lg:text-3xl text-ink-800 leading-snug mb-8 italic">
+                "Dr. Mitchell doesn't just treat symptoms — she treats the whole person. After years of feeling dismissed by other doctors, I finally found someone who listens."
+              </p>
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Jennifer Walsh" class="w-12 h-12 rounded-full object-cover loaded" onload="this.classList.add('loaded')">
+                <div>
+                  <p class="font-semibold text-ink-900 text-sm">Jennifer Walsh</p>
+                  <p class="text-xs text-ink-400">Patient since 2019</p>
+                </div>
+                <div class="ml-auto flex gap-0.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-slide" data-index="1">
+            <div class="bg-white rounded-2xl p-10 lg:p-14 shadow-xl shadow-ink-900/5 border border-ink-100/50">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#b88258" opacity="0.2" class="mb-6">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <p class="font-serif text-2xl lg:text-3xl text-ink-800 leading-snug mb-8 italic">
+                "The entire team at Harbor Medical makes you feel like family. From the front desk to the exam room, everyone genuinely cares about your wellbeing."
+              </p>
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Michael Torres" class="w-12 h-12 rounded-full object-cover loaded" onload="this.classList.add('loaded')">
+                <div>
+                  <p class="font-semibold text-ink-900 text-sm">Michael Torres</p>
+                  <p class="text-xs text-ink-400">Patient since 2017</p>
+                </div>
+                <div class="ml-auto flex gap-0.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-slide" data-index="2">
+            <div class="bg-white rounded-2xl p-10 lg:p-14 shadow-xl shadow-ink-900/5 border border-ink-100/50">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#b88258" opacity="0.2" class="mb-6">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <p class="font-serif text-2xl lg:text-3xl text-ink-800 leading-snug mb-8 italic">
+                "I was able to get a same-day appointment when my daughter had a fever. The care was exceptional, and the follow-up call the next day meant everything."
+              </p>
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Amanda Chen" class="w-12 h-12 rounded-full object-cover loaded" onload="this.classList.add('loaded')">
+                <div>
+                  <p class="font-semibold text-ink-900 text-sm">Amanda Chen</p>
+                  <p class="text-xs text-ink-400">Patient since 2021</p>
+                </div>
+                <div class="ml-auto flex gap-0.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#b88258"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-between mt-8">
+          <div class="flex items-center gap-3">
+            <button id="prevTestimonial" class="w-10 h-10 rounded-full border border-ink-200 flex items-center justify-center hover:bg-ink-900 hover:border-ink-900 hover:text-white transition-all duration-300">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="nextTestimonial" class="w-10 h-10 rounded-full border border-ink-200 flex items-center justify-center hover:bg-ink-900 hover:border-ink-900 hover:text-white transition-all duration-300">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <div class="flex items-center gap-6">
+            <div class="progress-bar w-32">
+              <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <span class="font-mono text-xs text-ink-400">
+              <span id="currentTestimonial">01</span> / 03
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insurance & Payments -->
+  <section id="insurance" class="py-28 lg:py-36 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <div class="deco-line"></div>
+          <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">Coverage</span>
+          <div class="deco-line"></div>
+        </div>
+        <h2 class="font-serif text-4xl lg:text-5xl text-ink-900 leading-[1.1]">
+          We work with <em class="text-clay-600">your insurance</em>
+        </h2>
+        <p class="text-ink-500 mt-5 leading-relaxed">
+          Harbor Medical accepts most major insurance plans. We also offer transparent self-pay pricing for uninsured patients.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-16 stagger-children" id="insuranceGrid">
+        <div class="insurance-card bg-sand-50 rounded-xl p-6 flex items-center justify-center h-24 border border-ink-100/50">
+          <span class="font-serif text-lg text-ink-700">Blue Cross</span>
+        </div>
+        <div class="insurance-card bg-sand-50 rounded-xl p-6 flex items-center justify-center h-24 border border-ink-100/50">
+          <span class="font-serif text-lg text-ink-700">Aetna</span>
+        </div>
+        <div class="insurance-card bg-sand-50 rounded-xl p-6 flex items-center justify-center h-24 border border-ink-100/50">
+          <span class="font-serif text-lg text-ink-700">Cigna</span>
+        </div>
+        <div class="insurance-card bg-sand-50 rounded-xl p-6 flex items-center justify-center h-24 border border-ink-100/50">
+          <span class="font-serif text-lg text-ink-700">United</span>
+        </div>
+        <div class="insurance-card bg-sand-50 rounded-xl p-6 flex items-center justify-center h-24 border border-ink-100/50">
+          <span class="font-serif text-lg text-ink-700">Kaiser</span>
+        </div>
+        <div class="insurance-card bg-sand-50 rounded-xl p-6 flex items-center justify-center h-24 border border-ink-100/50">
+          <span class="font-serif text-lg text-ink-700">Medicare</span>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6 reveal reveal-delay-2">
+        <div class="text-center p-8 rounded-2xl bg-sand-50 border border-ink-100/50">
+          <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+              <rect x="1" y="4" width="22" height="16" rx="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold text-ink-900 mb-2">Most Plans Accepted</h4>
+          <p class="text-sm text-ink-500 leading-relaxed">We verify your benefits before your visit so there are no surprises.</p>
+        </div>
+        <div class="text-center p-8 rounded-2xl bg-sand-50 border border-ink-100/50">
+          <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold text-ink-900 mb-2">Transparent Pricing</h4>
+          <p class="text-sm text-ink-500 leading-relaxed">Self-pay patients receive upfront cost estimates. No hidden fees.</p>
+        </div>
+        <div class="text-center p-8 rounded-2xl bg-sand-50 border border-ink-100/50">
+          <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold text-ink-900 mb-2">Flexible Payment</h4>
+          <p class="text-sm text-ink-500 leading-relaxed">HSA, FSA, payment plans, and all major credit cards accepted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Health Blog -->
+  <section id="blog" class="py-28 lg:py-36 relative grain">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-16 reveal">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="deco-line"></div>
+            <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">The Journal</span>
+          </div>
+          <h2 class="font-serif text-4xl lg:text-5xl text-ink-900 leading-[1.1]">
+            Health insights from <em class="text-clay-600">our team</em>
+          </h2>
+        </div>
+        <a href="#" class="mt-6 sm:mt-0 text-sm font-semibold text-clay-600 hover:text-clay-700 inline-flex items-center gap-2 group">
+          View All Articles
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform group-hover:translate-x-1"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 stagger-children" id="blogGrid">
+        <article class="blog-card group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden mb-5 aspect-[4/3]">
+            <img 
+              src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=600&q=80" 
+              alt="Healthy meal prep" 
+              class="blog-image w-full h-full object-cover loaded"
+              onload="this.classList.add('loaded')"
+            >
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-[10px] font-mono text-clay-600 tracking-wider uppercase bg-sand-100 px-2.5 py-1 rounded-full">Nutrition</span>
+            <span class="text-xs text-ink-400">Jan 8, 2025</span>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-2 group-hover:text-clay-600 transition-colors">5 Simple Habits for a Healthier Heart in 2025</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">Small, sustainable changes to your daily routine that can significantly improve cardiovascular health over time.</p>
+        </article>
+
+        <article class="blog-card group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden mb-5 aspect-[4/3]">
+            <img 
+              src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" 
+              alt="Meditation and wellness" 
+              class="blog-image w-full h-full object-cover loaded"
+              onload="this.classList.add('loaded')"
+            >
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-[10px] font-mono text-clay-600 tracking-wider uppercase bg-sand-100 px-2.5 py-1 rounded-full">Mental Health</span>
+            <span class="text-xs text-ink-400">Dec 22, 2024</span>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-2 group-hover:text-clay-600 transition-colors">Understanding Seasonal Affective Disorder</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">Recognizing the signs of SAD and evidence-based strategies to manage symptoms during the darker months.</p>
+        </article>
+
+        <article class="blog-card group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden mb-5 aspect-[4/3]">
+            <img 
+              src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" 
+              alt="Exercise and fitness" 
+              class="blog-image w-full h-full object-cover loaded"
+              onload="this.classList.add('loaded')"
+            >
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-[10px] font-mono text-clay-600 tracking-wider uppercase bg-sand-100 px-2.5 py-1 rounded-full">Fitness</span>
+            <span class="text-xs text-ink-400">Dec 15, 2024</span>
+          </div>
+          <h3 class="font-serif text-xl text-ink-900 mb-2 group-hover:text-clay-600 transition-colors">The Science of Movement: Why Exercise Is Medicine</h3>
+          <p class="text-sm text-ink-500 leading-relaxed">How regular physical activity impacts everything from immune function to cognitive health and longevity.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-28 lg:py-36 bg-white">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <div class="deco-line"></div>
+          <span class="font-mono text-[11px] text-clay-600 tracking-[0.25em] uppercase">Common Questions</span>
+          <div class="deco-line"></div>
+        </div>
+        <h2 class="font-serif text-4xl lg:text-5xl text-ink-900 leading-[1.1]">
+          Questions? <em class="text-clay-600">We've got answers</em>
+        </h2>
+      </div>
+
+      <div class="space-y-0 stagger-children" id="faqContainer">
+        <div class="faq-item py-6">
+          <button class="faq-question w-full flex items-center justify-between text-left">
+            <span class="font-serif text-lg text-ink-900 pr-8">Do I need a referral to become a patient?</span>
+            <span class="faq-icon w-8 h-8 rounded-full bg-sand-50 flex items-center justify-center flex-shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="text-sm text-ink-500 leading-relaxed pt-3 pb-1">No referral is needed. Simply book an appointment online or call our office directly. We welcome new patients and aim to schedule initial consultations within one to two weeks.</p>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button class="faq-question w-full flex items-center justify-between text-left">
+            <span class="font-serif text-lg text-ink-900 pr-8">How quickly can I get an appointment?</span>
+            <span class="faq-icon w-8 h-8 rounded-full bg-sand-50 flex items-center justify-center flex-shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="text-sm text-ink-500 leading-relaxed pt-3 pb-1">For urgent concerns, we offer same-week appointments with slots released daily at 8 AM. Routine visits are typically available within 5-7 business days. Telehealth appointments can often be scheduled within 24-48 hours.</p>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button class="faq-question w-full flex items-center justify-between text-left">
+            <span class="font-serif text-lg text-ink-900 pr-8">What should I bring to my first visit?</span>
+            <span class="faq-icon w-8 h-8 rounded-full bg-sand-50 flex items-center justify-center flex-shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="text-sm text-ink-500 leading-relaxed pt-3 pb-1">Please bring a valid ID, your insurance card, a list of current medications, and any relevant medical records. Arrive 15 minutes early to complete new patient paperwork, or fill it out online beforehand.</p>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button class="faq-question w-full flex items-center justify-between text-left">
+            <span class="font-serif text-lg text-ink-900 pr-8">Do you offer telehealth appointments?</span>
+            <span class="faq-icon w-8 h-8 rounded-full bg-sand-50 flex items-center justify-center flex-shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="text-sm text-ink-500 leading-relaxed pt-3 pb-1">Yes, we offer secure video visits for follow-ups, medication management, mental health consultations, and many non-urgent concerns. Telehealth is available to patients located anywhere in California.</p>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button class="faq-question w-full flex items-center justify-between text-left">
+            <span class="font-serif text-lg text-ink-900 pr-8">What insurance plans do you accept?</span>
+            <span class="faq-icon w-8 h-8 rounded-full bg-sand-50 flex items-center justify-center flex-shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="text-sm text-ink-500 leading-relaxed pt-3 pb-1">We accept most major insurance plans including Blue Cross, Aetna, Cigna, UnitedHealthcare, Kaiser, and Medicare. We also offer transparent self-pay pricing. Contact us to verify your specific coverage.</p>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button class="faq-question w-full flex items-center justify-between text-left">
+            <span class="font-serif text-lg text-ink-900 pr-8">How do I reach someone after hours?</span>
+            <span class="faq-icon w-8 h-8 rounded-full bg-sand-50 flex items-center justify-center flex-shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b88258" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="text-sm text-ink-500 leading-relaxed pt-3 pb-1">Our 24/7 nurse advice line is available at (415) 555-1234. For life-threatening emergencies, please call 911 or visit your nearest emergency room. For urgent but non-emergency concerns, we offer same-day appointments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-28 lg:py-36 bg-ink-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.03]">
+      <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1920&q=80" class="w-full h-full object-cover loaded" onload="this.classList.add('loaded')" alt="">
+    </div>
+    <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center relative z-10 reveal">
+      <div class="deco-circle mx-auto mb-8"></div>
+      <h2 class="font-serif text-4xl lg:text-6xl text-sand-50 leading-[1.05] mb-6">
+        Your health journey <em class="text-clay-400">starts here</em>
+      </h2>
+      <p class="text-ink-400 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+        Experience healthcare the way it should be — personal, attentive, and centered entirely around you.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#appointment" class="bg-sand-50 text-ink-900 px-8 py-4 rounded-full text-sm font-semibold tracking-wide hover:bg-white transition-all duration-300 hover:shadow-lg hover:shadow-white/10">
+          Book Your First Visit
+        </a>
+        <a href="tel:+14155551234" class="border border-ink-700 text-ink-300 px-8 py-4 rounded-full text-sm font-semibold tracking-wide hover:border-ink-500 hover:text-sand-50 transition-all duration-300">
+          Call (415) 555-1234
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ink-950 text-ink-400 py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+        <!-- Brand -->
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-9 h-9 bg-sand-50 rounded-lg flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2a2926" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-serif text-xl text-sand-50 leading-none">Harbor</span>
+              <span class="text-[10px] font-mono text-ink-500 tracking-[0.2em] uppercase leading-none mt-0.5">Medical</span>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed mb-6 max-w-xs">
+            Modern family medicine with a human touch. Serving the San Francisco Bay Area since 2012.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-9 h-9 rounded-lg bg-ink-900 flex items-center justify-center hover:bg-clay-700 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-ink-900 flex items-center justify-center hover:bg-clay-700 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-ink-900 flex items-center justify-center hover:bg-clay-700 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 lg:col-start-6">
+          <h4 class="text-xs font-mono text-ink-500 tracking-[0.2em] uppercase mb-5">Navigate</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="text-sm hover:text-sand-50 transition-colors">About</a></li>
+            <li><a href="#services" class="text-sm hover:text-sand-50 transition-colors">Services</a></li>
+            <li><a href="#appointment" class="text-sm hover:text-sand-50 transition-colors">Book</a></li>
+            <li><a href="#blog" class="text-sm hover:text-sand-50 transition-colors">Journal</a></li>
+            <li><a href="#faq" class="text-sm hover:text-sand-50 transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="lg:col-span-2">
+          <h4 class="text-xs font-mono text-ink-500 tracking-[0.2em] uppercase mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm hover:text-sand-50 transition-colors">Preventive Care</a></li>
+            <li><a href="#" class="text-sm hover:text-sand-50 transition-colors">Chronic Disease</a></li>
+            <li><a href="#" class="text-sm hover:text-sand-50 transition-colors">Telehealth</a></li>
+            <li><a href="#" class="text-sm hover:text-sand-50 transition-colors">Mental Health</a></li>
+            <li><a href="#" class="text-sm hover:text-sand-50 transition-colors">Lab Services</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs font-mono text-ink-500 tracking-[0.2em] uppercase mb-5">Contact</h4>
+          <ul class="space-y-3">
+            <li class="text-sm">1240 Marina Blvd, Suite 200</li>
+            <li class="text-sm">San Francisco, CA 94123</li>
+            <li class="text-sm mt-4"><a href="tel:+14155551234" class="hover:text-sand-50 transition-colors">(415) 555-1234</a></li>
+            <li class="text-sm"><a href="mailto:hello@harbormedical.com" class="hover:text-sand-50 transition-colors">hello@harbormedical.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-ink-900 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-ink-600"> 2025 Harbor Medical. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-xs text-ink-600 hover:text-ink-400 transition-colors">Privacy Policy</a>
+          <a href="#" class="text-xs text-ink-600 hover:text-ink-400 transition-colors">Terms of Service</a>
+          <a href="#" class="text-xs text-ink-600 hover:text-ink-400 transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== NAVIGATION ====================
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        navbar.style.background = 'rgba(250, 248, 245, 0.92)';
+        navbar.style.backdropFilter = 'blur(20px)';
+        navbar.style.borderBottom = '1px solid rgba(231, 231, 229, 0.5)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+        navbar.style.borderBottom = '1px solid transparent';
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    mobileMenuClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ==================== SCROLL REVEAL ====================
+    const revealElements = document.querySelectorAll('.reveal, .stagger-children');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ==================== CALENDAR ====================
+    let currentDate = new Date();
+    let selectedDate = null;
+    let selectedTime = null;
+
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = new Date();
+
+      document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const dayEl = document.createElement('button');
+        dayEl.type = 'button';
+        dayEl.className = 'cal-day w-9 h-9 rounded-lg text-sm font-medium mx-auto flex items-center justify-center';
+        dayEl.textContent = day;
+
+        const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+
+        if (isPast || isWeekend) {
+          dayEl.classList.add('disabled');
+        } else {
+          dayEl.addEventListener('click', () => selectDate(date, dayEl));
+        }
+
+        if (selectedDate && date.toDateString() === selectedDate.toDateString()) {
+          dayEl.classList.add('selected');
+        }
+
+        grid.appendChild(dayEl);
+      }
+    }
+
+    function selectDate(date, el) {
+      selectedDate = date;
+      document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected'));
+      el.classList.add('selected');
+      showTimeSlots();
+    }
+
+    function showTimeSlots() {
+      const container = document.getElementById('timeSlotsContainer');
+      const slots = document.getElementById('timeSlots');
+      container.classList.remove('hidden');
+
+      const times = ['9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','1:00 PM','1:30 PM','2:00 PM','2:30 PM','3:00 PM','3:30 PM'];
+      const disabled = [1, 4, 7, 10];
+
+      slots.innerHTML = '';
+      times.forEach((time, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `time-slot py-2.5 px-3 rounded-lg text-xs font-medium text-center ${disabled.includes(i) ? 'disabled' : ''}`;
+        btn.textContent = time;
+
+        if (!disabled.includes(i)) {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedTime = time;
+          });
+        }
+
+        slots.appendChild(btn);
+      });
+    }
+
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      renderCalendar();
+    });
+
+    renderCalendar();
+
+    // ==================== FORM SUBMISSION ====================
+    document.getElementById('appointmentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const btnText = document.getElementById('submitBtnText');
+      const success = document.getElementById('formSuccess');
+
+      btnText.textContent = 'Sending...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        success.classList.remove('hidden');
+        btn.style.display = 'none';
+        e.target.reset();
+        selectedDate = null;
+        selectedTime = null;
+        renderCalendar();
+        document.getElementById('timeSlotsContainer').classList.add('hidden');
+      }, 1500);
+    });
+
+    // ==================== TESTIMONIALS ====================
+    const slides = document.querySelectorAll('.testimonial-slide');
+    let currentSlide = 0;
+    let testimonialInterval;
+    const progressBar = document.getElementById('progressBar');
+    const progressDuration = 6000;
+    let progressStart;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      document.getElementById('currentTestimonial').textContent = String(index + 1).padStart(2, '0');
+      currentSlide = index;
+      resetProgress();
+    }
+
+    function nextSlide() {
+      showSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      showSlide((currentSlide - 1 + slides.length) % slides.length);
+    }
+
+    function resetProgress() {
+      progressStart = Date.now();
+      progressBar.style.width = '0%';
+      requestAnimationFrame(updateProgress);
+    }
+
+    function updateProgress() {
+      const elapsed = Date.now() - progressStart;
+      const progress = Math.min((elapsed / progressDuration) * 100, 100);
+      progressBar.style.width = progress + '%';
+
+      if (progress < 100) {
+        requestAnimationFrame(updateProgress);
+      } else {
+        nextSlide();
+      }
+    }
+
+    document.getElementById('nextTestimonial').addEventListener('click', nextSlide);
+    document.getElementById('prevTestimonial').addEventListener('click', prevSlide);
+
+    resetProgress();
+
+    // ==================== FAQ ACCORDION ====================
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const icon = question.querySelector('.faq-icon');
+        const isOpen = answer.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-answer').forEach(a => {
+          a.classList.remove('open');
+          a.style.maxHeight = '0';
+        });
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+
+        // Open clicked if was closed
+        if (!isOpen) {
+          answer.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          icon.classList.add('open');
+        }
+      });
+    });
+
+    // ==================== SMOOTH SCROLL ====================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ==================== IMAGE LOADING ====================
+    document.querySelectorAll('img').forEach(img => {
+      if (img.complete) {
+        img.classList.add('loaded');
+      }
+    });
+  </script>
+</body>
+</html>
